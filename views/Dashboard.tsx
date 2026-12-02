@@ -69,19 +69,19 @@ type RecentInterview = InterviewSession & { job_title?: string };
 
 const quickActions = [
   {
-    title: "Résumé tools",
+    title: "Resume Tools",
     icon: "FileText" as const,
-    description: "Build a résumé and check it against a job description.",
+    description: "Build and analyze resumes.",
     link: "/resume-builder",
   },
   {
-    title: "Career explorer",
+    title: "Career Explorer",
     icon: "Map" as const,
     description: "Plan your path to the role you want.",
     link: "/career-explorer",
   },
   {
-    title: "Interview prep",
+    title: "Interview Preparation",
     icon: "Brain" as const,
     description: "Practice with voice or code and review the feedback.",
     link: "/interview-prep",
@@ -159,8 +159,8 @@ export default function Dashboard() {
         if (recentResumes) {
           activities.push(
             ...recentResumes.map<ActivityItem>((item) => ({
-              type: "Résumé created",
-              title: item.title || "Untitled résumé",
+              type: "Resume created",
+              title: item.title || "Untitled resume",
               date: item.createdAt || "",
               link: "/resume-builder",
               icon: "FileText",
@@ -257,7 +257,7 @@ export default function Dashboard() {
   const statItems: React.ComponentProps<typeof StatCard>[] = [
     {
       icon: "FileText",
-      label: "Résumés created",
+      label: "Resumes created",
       value: stats.resumes,
       link: "/resume-builder",
     },
@@ -269,7 +269,7 @@ export default function Dashboard() {
     },
     {
       icon: "Brain",
-      label: "Interviews practiced",
+      label: "Practice Sessions",
       value: stats.interviews,
       link: "/interview-history",
     },
@@ -279,24 +279,24 @@ export default function Dashboard() {
     <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6">
       <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div className="max-w-2xl">
-          <h1 className="text-3xl font-medium tracking-[-0.03em] text-foreground sm:text-4xl">
-            Your career workspace{firstName ? `, ${firstName}` : ""}.
+          <h1 className="text-[32px] font-semibold tracking-[-0.035em] text-foreground">
+            Welcome back{firstName ? `, ${firstName}` : ""}.
           </h1>
           <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-            Manage your career preparation, all in one place.
+            Here&apos;s your career progress at a glance.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <Button asChild variant="outline">
             <Link href="/resume-analyzer">
-              Check a résumé
+              Check a resume
               <ArrowRight className="size-4" />
             </Link>
           </Button>
           <Button asChild size="lg">
             <Link href="/resume-builder">
               <FileText className="size-4" />
-              Build a résumé
+              Build a resume
             </Link>
           </Button>
         </div>
@@ -361,7 +361,7 @@ export default function Dashboard() {
                 Sign in to see your dashboard
               </h2>
               <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-muted-foreground">
-                Your saved résumés, roadmaps and interview history are tied to
+                Your saved resumes, roadmaps and interview history are tied to
                 your account. Sign in to pick up where you left off.
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
@@ -369,7 +369,7 @@ export default function Dashboard() {
                   <Link href="/signin">Sign in</Link>
                 </Button>
                 <Button asChild variant="outline">
-                  <Link href="/resume-builder">Try the résumé builder</Link>
+                  <Link href="/resume-builder">Try the resume builder</Link>
                 </Button>
               </div>
             </div>
@@ -460,14 +460,14 @@ export default function Dashboard() {
               ) : (
                 <div className="py-6">
                   <h3 className="text-sm font-semibold text-foreground">
-                    Nothing here yet
+                    No recent activity
                   </h3>
                   <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                    Your résumés, roadmaps and interviews will appear here as you
+                    Your resumes, roadmaps and interviews will appear here as you
                     work.
                   </p>
                   <Button asChild variant="outline" size="sm" className="mt-4">
-                    <Link href="/resume-builder">Build your first résumé</Link>
+                    <Link href="/resume-builder">Build your first resume</Link>
                   </Button>
                 </div>
               )}

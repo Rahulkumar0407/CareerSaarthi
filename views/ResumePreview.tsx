@@ -55,7 +55,7 @@ export default function ResumePreview() {
 
       <div className="no-print">
         <PageHeader
-          title="Résumé preview"
+          title="Resume preview"
           description="Check the document before you print it or save it as a PDF."
           backHref="/resume-builder"
           backLabel="Back to builder"
@@ -100,14 +100,14 @@ export default function ResumePreview() {
             <FileText className="size-6" />
           </span>
           <h2 className="mt-5 text-lg font-semibold tracking-tight text-foreground">
-            No résumé to preview yet
+            No resume to preview yet
           </h2>
           <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
-            Build a résumé and save it, then come back here to check the layout
+            Build a resume and save it, then come back here to check the layout
             and print it.
           </p>
           <Button asChild className="mt-5 self-center">
-            <Link href="/resume-builder">Open the résumé builder</Link>
+            <Link href="/resume-builder">Open the resume builder</Link>
           </Button>
         </Card>
       ) : (
@@ -134,7 +134,7 @@ function PreviewSkeleton() {
     <div
       className="mx-auto w-full max-w-[8.5in] rounded-2xl border border-border bg-white p-10"
       aria-busy="true"
-      aria-label="Loading résumé preview"
+      aria-label="Loading resume preview"
     >
       <Skeleton className="h-9 w-2/3" />
       <Skeleton className="mt-3 h-5 w-1/3" />

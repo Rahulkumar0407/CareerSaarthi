@@ -94,7 +94,7 @@ const faqs: Record<string, FaqItem[]> = {
         <>
           Head to{" "}
           <Link href="/interview-prep" className={linkClass}>
-            Interview Prep
+            Interview Preparation
           </Link>
           . A simulated interviewer asks role-specific questions, and the session ends with a
           labelled feedback report.

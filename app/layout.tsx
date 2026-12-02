@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     template: "%s · CareerSaarthi",
   },
   description:
-    "A guided route from where you are to the role you want: résumé builder and analysis, mock interviews, live jobs, LinkedIn review and career roadmaps.",
+    "A guided path from where you are to the role you want: resume builder and analysis, mock interviews, live jobs, LinkedIn review and career roadmaps.",
 };
 
 export const viewport: Viewport = {

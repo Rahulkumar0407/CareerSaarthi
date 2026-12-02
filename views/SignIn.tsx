@@ -185,7 +185,7 @@ export default function SignIn() {
             <ol className="route-rail mt-8 space-y-5">
               {[
                 "Profile and skills",
-                "Résumé and LinkedIn",
+                "Resume & LinkedIn",
                 "Interview practice",
                 "Live applications",
               ].map((item, index) => (
@@ -203,7 +203,7 @@ export default function SignIn() {
 
           <p className="relative max-w-xs text-sm leading-relaxed text-muted-foreground">
             Every tool reads the same profile, so the advice stays consistent from the
-            résumé to the interview.
+            resume to the interview.
           </p>
         </div>
 

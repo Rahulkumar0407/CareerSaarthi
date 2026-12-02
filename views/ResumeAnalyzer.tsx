@@ -137,7 +137,7 @@ export default function ResumeAnalyzer() {
 
     if (!looksLikePdf) {
       setFile(null);
-      setFileError("That file isn't a PDF. Upload a PDF export of your résumé.");
+      setFileError("That file isn't a PDF. Upload a PDF export of your resume.");
       e.target.value = "";
       return;
     }
@@ -224,7 +224,7 @@ export default function ResumeAnalyzer() {
             <p className="mt-1 text-xs text-muted-foreground">
               {result.jobDescription
                 ? "Compared with the job description you pasted."
-                : "Based on the résumé text alone."}
+                : "Based on the resume text alone."}
             </p>
             <div className="mt-4 flex items-center justify-center">
               {score === null ? (
@@ -332,7 +332,7 @@ export default function ResumeAnalyzer() {
         <div className="flex flex-wrap justify-center gap-2 pt-2">
           <Button variant="outline" onClick={resetAnalyzer}>
             <RefreshCw className="size-4" />
-            Analyze another résumé
+            Analyze another resume
           </Button>
           <Button asChild variant="ghost">
             <Link href="/resume-builder">
@@ -409,11 +409,11 @@ export default function ResumeAnalyzer() {
             No analyses yet
           </h2>
           <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
-            Upload a résumé to get a match score, missing keywords and
+            Upload a resume to get a match score, missing keywords and
             improvement suggestions.
           </p>
           <Button className="mt-5" onClick={() => setActiveTab("analyze")}>
-            Analyze a résumé
+            Analyze a resume
           </Button>
         </Card>
       );
@@ -445,7 +445,7 @@ export default function ResumeAnalyzer() {
               </span>
             </div>
             <h3 className="mt-4 truncate text-sm font-semibold text-foreground">
-              {item.fileName || "Résumé"}
+              {item.fileName || "Resume"}
             </h3>
             <p className="mt-1 text-xs text-muted-foreground">
               {item.analysisDate
@@ -484,7 +484,7 @@ export default function ResumeAnalyzer() {
               </span>
               <div className="flex-1">
                 <h2 className="text-lg font-semibold tracking-tight text-foreground">
-                  Sign in to analyze a résumé
+                  Sign in to analyze a resume
                 </h2>
                 <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-muted-foreground">
                   Analyses are saved to your account so you can compare results
@@ -495,7 +495,7 @@ export default function ResumeAnalyzer() {
                     <Link href="/signin">Sign in</Link>
                   </Button>
                   <Button asChild variant="outline">
-                    <Link href="/resume-builder">Build a résumé first</Link>
+                    <Link href="/resume-builder">Build a resume first</Link>
                   </Button>
                 </div>
               </div>
@@ -534,10 +534,10 @@ export default function ResumeAnalyzer() {
                     <div className="space-y-1">
                       <p className="rule-label">Step 1</p>
                       <h2 className="text-lg font-semibold tracking-tight text-foreground">
-                        Scan your résumé
+                        Scan your resume
                       </h2>
                       <p className="text-sm leading-relaxed text-muted-foreground">
-                        Upload a PDF export of your résumé. We read the text,
+                        Upload a PDF export of your resume. We read the text,
                         not the design.
                       </p>
                     </div>
@@ -643,7 +643,7 @@ export default function ResumeAnalyzer() {
                       </h2>
                       <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                         Paste a job description to compare against. Without one,
-                        you&apos;ll get a general résumé read.
+                        you&apos;ll get a general resume read.
                       </p>
                       <Textarea
                         className="mt-4 h-48 resize-none"

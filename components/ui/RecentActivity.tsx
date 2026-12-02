@@ -15,7 +15,7 @@ interface ActivityItem {
 const activityItems: ActivityItem[] = [
   {
     icon: FileText,
-    label: "Résumés created",
+    label: "Resumes created",
     valueKey: "resumes",
     link: "/resume-builder",
   },

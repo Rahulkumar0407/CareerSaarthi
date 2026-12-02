@@ -194,7 +194,7 @@ const ProfileView = ({ formData, onEdit, completeness }: ProfileViewProps) => {
               Profile completeness
             </h2>
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-              A complete profile gives the résumé builder, analyzer and roadmap
+              A complete profile gives the resume builder, analyzer and roadmap
               better material to work from.
             </p>
           </div>
@@ -757,7 +757,7 @@ const ProfileEditForm = ({
             </p>
           ) : (
             <p className="text-sm text-muted-foreground">
-              Changes apply across your résumé and roadmap tools.
+              Changes apply across your resume and roadmap tools.
             </p>
           )}
           <div className="flex justify-end gap-2">

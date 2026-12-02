@@ -50,11 +50,11 @@ type NavItem = {
 const navigation: NavItem[] = [
   { title: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   {
-    title: "Résumé",
+    title: "Resume",
     icon: FileText,
     items: [
-      { title: "Résumé Builder", href: "/resume-builder", icon: FileText },
-      { title: "Résumé Analyzer", href: "/resume-analyzer", icon: Search },
+      { title: "Resume Builder", href: "/resume-builder", icon: FileText },
+      { title: "Resume Analyzer", href: "/resume-analyzer", icon: Search },
       { title: "Preview", href: "/resume-preview", icon: FileText },
     ],
   },

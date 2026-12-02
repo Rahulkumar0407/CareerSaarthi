@@ -155,7 +155,7 @@ export default function TrendingJobs({ profile }: TrendingJobsProps) {
         <div>
           <h2 className="flex items-center gap-2 text-xl font-semibold tracking-tight text-foreground">
             <TrendingUp className="size-5 text-primary" />
-            {isPersonalised ? "Roles matched to your skills" : "Roles to explore"}
+            {isPersonalised ? "Roles matched to your skills" : "Explore Career Paths"}
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
             {isPersonalised

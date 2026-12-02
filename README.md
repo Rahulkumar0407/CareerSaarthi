@@ -3,13 +3,13 @@
 > A guided route from where you are to the role you want.
 
 CareerSaarthi is a Next.js monolith that turns your current experience into a credible application.
-One shared profile drives six tools — the résumé, the interview and the job search stop
+One shared profile drives six tools — the resume, the interview and the job search stop
 disagreeing with each other.
 
 ## Core features
 
-- **Résumé Builder** — six templates, live preview, print or PDF.
-- **Résumé Analyzer** — match score and missing keywords against a real job description.
+- **Resume Builder** — six templates, live preview, print or PDF.
+- **Resume Analyzer** — match score and missing keywords against a real job description.
 - **Mock Interview** — voice or code, behavioural, domain, DSA and system design, with scored feedback.
 - **Job Explorer** — live listings from Adzuna, saved to your profile, with salary only when disclosed.
 - **LinkedIn Review** — headline, about and experience rewritten from a profile PDF.

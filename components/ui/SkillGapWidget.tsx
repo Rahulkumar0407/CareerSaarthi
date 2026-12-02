@@ -128,7 +128,7 @@ export default function SkillGapWidget({ profile, roadmap }: SkillGapWidgetProps
             <Target className="mt-0.5 size-5 shrink-0 text-muted-foreground" />
             <div>
               <h3 className="text-base font-semibold tracking-tight text-foreground">
-                Skill gaps
+                Skills to Develop
               </h3>
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                 Build a career roadmap to see which skills are worth learning
@@ -170,7 +170,7 @@ export default function SkillGapWidget({ profile, roadmap }: SkillGapWidgetProps
           <Target className="mt-0.5 size-5 shrink-0 text-muted-foreground" />
           <div className="flex-1">
             <h3 className="text-base font-semibold tracking-tight text-foreground">
-              Skill gaps
+              Skills to Develop
             </h3>
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
               We couldn&apos;t analyze your skill gaps just now. Your roadmap is
@@ -198,7 +198,7 @@ export default function SkillGapWidget({ profile, roadmap }: SkillGapWidgetProps
             <Target className="mt-0.5 size-5 shrink-0 text-muted-foreground" />
             <div>
               <h3 className="text-base font-semibold tracking-tight text-foreground">
-                Skill gaps
+                Skills to Develop
               </h3>
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                 No skill gaps found for this roadmap yet. Add a new career goal

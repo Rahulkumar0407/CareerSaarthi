@@ -1,8 +1,8 @@
 import Link from "next/link";
 
 const productLinks = [
-  { label: "Résumé Builder", href: "/resume-builder" },
-  { label: "Résumé Analyzer", href: "/resume-analyzer" },
+  { label: "Resume Builder", href: "/resume-builder" },
+  { label: "Resume Analyzer", href: "/resume-analyzer" },
   { label: "Mock Interview", href: "/interview-prep" },
   { label: "Job Explorer", href: "/job-explorer" },
   { label: "LinkedIn Review", href: "/linkedin-optimizer" },
@@ -29,7 +29,7 @@ export function SiteFooter() {
             Career<span className="text-primary">Saarthi</span>
           </Link>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-            A guided route from where you are to the role you want.
+            A guided path from where you are to the role you want.
           </p>
         </div>
 

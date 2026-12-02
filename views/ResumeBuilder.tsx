@@ -181,7 +181,7 @@ const ResumeEmpty = () => (
   <div className="flex h-full min-h-96 flex-col items-center justify-center gap-2 p-8 text-center">
     <FileText className="size-5 text-neutral-400" aria-hidden />
     <p className="text-sm font-medium text-neutral-700">
-      Your résumé will appear here.
+      Your resume will appear here.
     </p>
     <p className="max-w-[30ch] text-xs leading-relaxed text-neutral-500">
       Start with your name under Personal, and the page fills as you type.
@@ -397,7 +397,7 @@ export default function ResumeBuilder() {
          
       }
     } catch (error) {
-      console.error("Could not restore the local résumé draft:", error);
+      console.error("Could not restore the local resume draft:", error);
     } finally {
       setIsHydrated(true);
     }
@@ -441,7 +441,7 @@ export default function ResumeBuilder() {
         setLastSavedAt(new Date());
         setDraftSaveError(false);
       } catch (error) {
-        console.error("Could not save the local résumé draft:", error);
+        console.error("Could not save the local resume draft:", error);
         setDraftSaveError(true);
       }
     }, 500);
@@ -586,8 +586,8 @@ export default function ResumeBuilder() {
   const handleSaveAndPreview = async () => {
     setSaveError(null);
     const title = resumeData.personal_info.full_name
-      ? `${resumeData.personal_info.full_name}'s Résumé`
-      : "My Résumé";
+      ? `${resumeData.personal_info.full_name}'s Resume`
+      : "My Resume";
 
     if (isGuest) {
       try {
@@ -603,7 +603,7 @@ export default function ResumeBuilder() {
       } catch (error) {
         console.error("Could not open the local preview:", error);
         setSaveError(
-          "This browser wouldn't store the preview. Sign in to save the résumé to your account instead.",
+          "This browser wouldn't store the preview. Sign in to save the resume to your account instead.",
         );
       }
       return;
@@ -622,7 +622,7 @@ export default function ResumeBuilder() {
     } catch (error) {
       console.error("Save error:", error);
       setSaveError(
-        "We couldn't save this résumé to your account. Your draft is still saved in this browser.",
+        "We couldn't save this resume to your account. Your draft is still saved in this browser.",
       );
     } finally {
       setIsSaving(false);
@@ -784,7 +784,7 @@ export default function ResumeBuilder() {
             {resumeData.experience.length === 0 ? (
               <div className="rounded-lg border border-dashed border-border p-6 text-center">
                 <p className="text-sm text-muted-foreground">
-                  No roles yet. Add your first role to start the résumé.
+                  No roles yet. Add your first role to start the resume.
                 </p>
               </div>
             ) : null}
@@ -1075,7 +1075,7 @@ export default function ResumeBuilder() {
                 Ready to preview
               </h3>
               <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
-                Save the résumé to your account and open the print-ready
+                Save the resume to your account and open the print-ready
                 preview. Your draft is already kept in this browser.
               </p>
             </div>
@@ -1118,7 +1118,7 @@ export default function ResumeBuilder() {
                   <Link href="/signin" className="underline underline-offset-4">
                     sign in
                   </Link>{" "}
-                  to save this résumé to an account.
+                  to save this resume to an account.
                 </p>
               ) : null}
             </div>
@@ -1176,7 +1176,7 @@ export default function ResumeBuilder() {
           <AlertCircle className="mt-0.5 size-4 shrink-0 text-warning" />
           <p className="flex-1">
             This browser couldn&apos;t save a local draft. Keep this tab open, or
-            sign in and save the résumé to your account.
+            sign in and save the resume to your account.
           </p>
         </div>
       ) : null}
@@ -1227,7 +1227,7 @@ export default function ResumeBuilder() {
             Step {activeIndex + 1} of {sections.length}
           </p>
           <nav
-            aria-label="Résumé sections"
+            aria-label="Resume sections"
             className="no-scrollbar -mx-4 mb-4 flex gap-1 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0 min-[980px]:flex-wrap min-[980px]:overflow-visible min-[980px]:pb-0"
           >
             {sections.map((section) => (
@@ -1315,7 +1315,7 @@ export default function ResumeBuilder() {
       <Dialog open={previewOpen} onOpenChange={setPreviewOpen}>
         <DialogContent className="grid h-[90vh] max-h-[90vh] w-[calc(100%-1rem)] max-w-[calc(100%-1rem)] grid-rows-[auto_minmax(0,1fr)] gap-0 p-0 sm:max-w-4xl">
           <DialogHeader className="border-b border-border px-5 py-4">
-            <DialogTitle className="text-base">Résumé preview</DialogTitle>
+            <DialogTitle className="text-base">Resume preview</DialogTitle>
           </DialogHeader>
           <div className="flex-1 overflow-y-auto bg-secondary p-3 sm:p-5">
             <div className="mx-auto max-w-[8.5in] rounded-2xl border border-border bg-white shadow-sm">

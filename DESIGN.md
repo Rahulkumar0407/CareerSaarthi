@@ -136,12 +136,12 @@ CareerSaarthi is a career guide drawn on white paper with black ink. The interfa
 
 The system is derived from the Watchline reference: Google Sans Flex, generous 24px cards with one soft shadow, 12px controls, pill-shaped actions, and a large centered landing panel. The grid and product patterns stay familiar. Expression lives in the archival map imagery, the plotted route, and the typographic scale — never in colour, gradients, glass, or invented proof.
 
-Light is the default and the intended first impression. A dark monochrome theme mirrors the same tokens for users who choose it. The résumé output documents are the one exception: they keep their own editorial template accents because they are documents, not app chrome.
+Light is the default and the intended first impression. A dark monochrome theme mirrors the same tokens for users who choose it. The resume output documents are the one exception: they keep their own editorial template accents because they are documents, not app chrome.
 
 **Key Characteristics:**
 - Monochrome ink and paper: #0a0a0a on #fafafa, white cards, gray rules.
 - One action style: a black pill; white outline pills for secondary actions.
-- Google Sans Flex for the product; Playfair Display only inside résumé documents.
+- Google Sans Flex for the product; Playfair Display only inside resume documents.
 - 24px cards with a single soft shadow; 12px inputs; 40px marketing panels.
 - Real archival survey maps in grayscale, with a plotted route line.
 - Tabular numerals for every score, date, count and salary.
@@ -164,15 +164,15 @@ Light is the default and the intended first impression. A dark monochrome theme 
 - Dark mode swaps paper for #0a0a0a, cards for #141414, ink for #fafafa, and rules for #262626.
 
 ### Status
-Status is communicated with icon, label and weight, not hue. Success and error both use ink; warning uses graphite. The only non-monochrome pixels are third-party brand marks such as Google's sign-in button and the colours inside résumé documents, which are content.
+Status is communicated with icon, label and weight, not hue. Success and error both use ink; warning uses graphite. The only non-monochrome pixels are third-party brand marks such as Google's sign-in button and the colours inside resume documents, which are content.
 
 ## Typography
 
 **Display Font:** Google Sans Flex (variable 300–800; with ui-sans-serif, system-ui)
 **Body Font:** Google Sans Flex
-**Document Font:** Playfair Display 700, inside résumé documents only.
+**Document Font:** Playfair Display 700, inside resume documents only.
 
-**Character:** Google Sans Flex is geometric, calm and highly legible; it carries the entire product with one voice. Weight 500 is the display weight, 400 for body, 600 only for small labels and wordmarks. Playfair belongs to the document output, where a serif signals "this is a résumé".
+**Character:** Google Sans Flex is geometric, calm and highly legible; it carries the entire product with one voice. Weight 500 is the display weight, 400 for body, 600 only for small labels and wordmarks. Playfair belongs to the document output, where a serif signals "this is a resume".
 
 ### Hierarchy
 - **Display** (500, 66px max, 1.01, -0.035em): the landing hero only.
@@ -185,13 +185,13 @@ Status is communicated with icon, label and weight, not hue. Success and error b
 - **Micro** (600, 11px, 0.13em uppercase): legend chips and dense metadata.
 
 ### Named Rules
-**The One Voice Rule.** Google Sans Flex runs the product. Playfair appears only inside a résumé document. Any other serif on a product screen is a bug.
+**The One Voice Rule.** Google Sans Flex runs the product. Playfair appears only inside a resume document. Any other serif on a product screen is a bug.
 
 ## Layout
 
 The product is a centered column: 1280px of content inside a 1360px max container with 20/28/40px side padding. The marketing landing uses a 1280px hero panel with 40px corner radius; the app uses a 64px sticky header and a shared footer. Page content uses 32px vertical padding, cards 24px internal padding, and sections 64–144px of separation.
 
-The shell keeps four destinations: Dashboard; Résumé, Interview and Explore as menus. From 980px up the destinations are visible in the bar; below that they move into a right-hand sheet with 44px rows. The app footer is a centered 1152px block with four equal columns. The landing footer is a centered 1024px block with a centered, fading wordmark.
+The shell keeps four destinations: Dashboard; Resume, Interview and Explore as menus. From 980px up the destinations are visible in the bar; below that they move into a right-hand sheet with 44px rows. The app footer is a centered 1152px block with four equal columns. The landing footer is a centered 1024px block with a centered, fading wordmark.
 
 The responsive contract: 390px phone, 768px tablet, 1024px laptop and 1440px desktop. Every route was checked at all four widths with no horizontal overflow; headings stay within two lines; the primary actions keep 44px targets.
 
@@ -241,7 +241,7 @@ A grayscale archival survey map with a black route line, white casing, numbered 
 ### Do:
 - **Do** keep the interface monochrome; use weight, size and surface tone for emphasis.
 - **Do** use the black pill for the single primary action and white pills for everything secondary.
-- **Do** use Google Sans Flex everywhere; Playfair only in a résumé document.
+- **Do** use Google Sans Flex everywhere; Playfair only in a resume document.
 - **Do** keep cards at 24px with the one card shadow and a 1px rule.
 - **Do** show real data or an honest empty state; label generated and sample content.
 - **Do** keep touch targets at least 44px on mobile and 24px minimum on desktop.
@@ -250,7 +250,7 @@ A grayscale archival survey map with a black route line, white casing, numbered 
 ### Don't:
 - **Don't** introduce a brand colour, gradient button, coloured glow or coloured icon set.
 - **Don't** colour the archival map; it ships in grayscale.
-- **Don't** use Playfair or any serif outside a résumé document.
+- **Don't** use Playfair or any serif outside a resume document.
 - **Don't** add a second shadow or a hard offset shadow.
 - **Don't** invent testimonials, outcome numbers, match scores or salary data.
 - **Don't** use a card grid as the page structure when a simple list or statement does the job.
