@@ -1,11 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
 import axios from "axios";
+import { getAuthUserId } from "@/lib/server/auth";
 
 export const runtime = "nodejs";
 
 // POST /api/ai/gemini — server-side Gemini proxy with a rotating key pool and 429 backoff,
 // so no GEMINI_API_KEY_* ever reaches the client bundle.
 export async function POST(req: NextRequest) {
+  const authUserId = await getAuthUserId(req);
+  if (!authUserId) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
   try {
     const { model = "gemini-2.5-flash", body } = await req.json();
     if (!body) return NextResponse.json({ error: "body is required" }, { status: 400 });

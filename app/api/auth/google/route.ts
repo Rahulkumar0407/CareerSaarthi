@@ -5,13 +5,16 @@ import { supabase } from "@/lib/supabase";
 
 export const runtime = "nodejs";
 
-const JWT_SECRET = process.env.JWT_SECRET || "your_fallback_secret";
 const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID;
 const client = new OAuth2Client(GOOGLE_CLIENT_ID);
 
 // POST /api/auth/google
 // Frontend sends { idToken } — this does NOT change.
 export async function POST(req: NextRequest) {
+  const JWT_SECRET = process.env.JWT_SECRET;
+  if (!JWT_SECRET) {
+    return NextResponse.json({ message: "Server misconfigured" }, { status: 500 });
+  }
   try {
     if (!GOOGLE_CLIENT_ID) {
       return NextResponse.json(

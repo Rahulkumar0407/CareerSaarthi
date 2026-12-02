@@ -154,18 +154,74 @@ grant all privileges on all sequences in schema public to service_role;
 alter default privileges in schema public grant all on tables to service_role;
 alter default privileges in schema public grant all on sequences to service_role;
 
--- Disable RLS on these tables (the app accesses them via the service-role key).
-alter table public.users disable row level security;
-alter table public.profiles disable row level security;
-alter table public.resumes disable row level security;
-alter table public.resume_analyses disable row level security;
-alter table public.career_roadmaps disable row level security;
-alter table public.interview_sessions disable row level security;
-alter table public.saved_jobs disable row level security;
-alter table public.interview_patterns disable row level security;
+-- Enable RLS on user-owned tables. The app uses the service-role key (which
+-- bypasses RLS) on the server, but these policies protect direct/anon access.
+alter table public.users enable row level security;
+alter table public.profiles enable row level security;
+alter table public.resumes enable row level security;
+alter table public.resume_analyses enable row level security;
+alter table public.career_roadmaps enable row level security;
+alter table public.interview_sessions enable row level security;
+alter table public.saved_jobs enable row level security;
+alter table public.interview_patterns enable row level security;
+
+-- Users can only access their own row.
+drop policy if exists "users_own_rows" on public.users;
+create policy "users_own_rows" on public.users
+  for all
+  using (auth.uid() = id)
+  with check (auth.uid() = id);
+
+-- Profiles
+drop policy if exists "profiles_own_rows" on public.profiles;
+create policy "profiles_own_rows" on public.profiles
+  for all
+  using (auth.uid() = user_id)
+  with check (auth.uid() = user_id);
+
+-- Resumes
+drop policy if exists "resumes_own_rows" on public.resumes;
+create policy "resumes_own_rows" on public.resumes
+  for all
+  using (auth.uid() = user_id)
+  with check (auth.uid() = user_id);
+
+-- Resume analyses
+drop policy if exists "resume_analyses_own_rows" on public.resume_analyses;
+create policy "resume_analyses_own_rows" on public.resume_analyses
+  for all
+  using (auth.uid() = user_id)
+  with check (auth.uid() = user_id);
+
+-- Career roadmaps
+drop policy if exists "career_roadmaps_own_rows" on public.career_roadmaps;
+create policy "career_roadmaps_own_rows" on public.career_roadmaps
+  for all
+  using (auth.uid() = user_id)
+  with check (auth.uid() = user_id);
+
+-- Interview sessions
+drop policy if exists "interview_sessions_own_rows" on public.interview_sessions;
+create policy "interview_sessions_own_rows" on public.interview_sessions
+  for all
+  using (auth.uid() = user_id)
+  with check (auth.uid() = user_id);
+
+-- Saved jobs
+drop policy if exists "saved_jobs_own_rows" on public.saved_jobs;
+create policy "saved_jobs_own_rows" on public.saved_jobs
+  for all
+  using (auth.uid() = user_id)
+  with check (auth.uid() = user_id);
+
+-- interview_patterns readable by everyone (public read)
+drop policy if exists "interview_patterns_public_read" on public.interview_patterns;
+create policy "interview_patterns_public_read" on public.interview_patterns
+  for select
+  using (true);
 
 -- NOTE: Storage bucket "profile-pictures" must be created manually:
 --   Supabase Dashboard -> Storage -> New bucket -> name "profile-pictures" -> Public.
--- Row Level Security is left disabled because the app accesses Supabase
--- through the service-role key on the server. Do NOT expose the service-role
--- key to the browser.
+-- RLS is enabled on all user-owned tables; policies restrict direct/anon access
+-- to a user's own rows. The app itself uses the service-role key on the server,
+-- which bypasses RLS. Do NOT expose the service-role key to the browser.

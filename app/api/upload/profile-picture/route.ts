@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { supabase } from "@/lib/supabase";
+import { getAuthUserId } from "@/lib/server/auth";
 
 export const runtime = "nodejs";
 
@@ -26,6 +27,10 @@ function basename(name: string, ext: string): string {
 // Replaces Cloudinary stream-upload with Supabase Storage upload.
 // Returns: { url: "https://..." } — same response shape as before.
 export async function POST(req: NextRequest) {
+  const authUserId = await getAuthUserId(req);
+  if (!authUserId) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
   try {
     const form = await req.formData();
     const file = form.get("file") as File | null;

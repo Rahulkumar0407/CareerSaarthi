@@ -5,7 +5,7 @@ const nextConfig = {
     root: import.meta.dirname,
   },
   images: {
-    remotePatterns: [{ protocol: "https", hostname: "**" }],
+    remotePatterns: [],
   },
   serverExternalPackages: ["pdf-parse"],
 };

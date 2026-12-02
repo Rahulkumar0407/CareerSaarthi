@@ -5,10 +5,12 @@ import { mapUser } from "@/lib/server/mappers";
 
 export const runtime = "nodejs";
 
-const JWT_SECRET = process.env.JWT_SECRET || "your_fallback_secret";
-
 // GET /api/auth/me
 export async function GET(req: NextRequest) {
+  const JWT_SECRET = process.env.JWT_SECRET;
+  if (!JWT_SECRET) {
+    return NextResponse.json({ message: "Server misconfigured" }, { status: 500 });
+  }
   try {
     const token = req.headers.get("authorization")?.replace("Bearer ", "");
     if (!token) {

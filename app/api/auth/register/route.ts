@@ -5,10 +5,12 @@ import { supabase } from "@/lib/supabase";
 
 export const runtime = "nodejs";
 
-const JWT_SECRET = process.env.JWT_SECRET || "your_fallback_secret";
-
 // POST /api/auth/register
 export async function POST(req: NextRequest) {
+  const JWT_SECRET = process.env.JWT_SECRET;
+  if (!JWT_SECRET) {
+    return NextResponse.json({ message: "Server misconfigured" }, { status: 500 });
+  }
   try {
     const { email, password, firstName, lastName } = await req.json();
 

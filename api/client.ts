@@ -39,7 +39,19 @@ const authHeaders = (): Record<string, string> => {
   return headers;
 };
 
+function handleUnauthorized(response: Response): void {
+  if (response.status === 401 && typeof window !== "undefined") {
+    localStorage.removeItem("careersaarthi_token");
+    localStorage.removeItem("careersaarthi_user");
+    localStorage.removeItem("careersaarthi_user_id");
+    if (window.location.pathname !== "/signin") {
+      window.location.replace("/signin");
+    }
+  }
+}
+
 async function parseError(response: Response, fallback: string): Promise<never> {
+  handleUnauthorized(response);
   const err = (await response.json().catch(() => ({}))) as {
     message?: string;
     error?: string;

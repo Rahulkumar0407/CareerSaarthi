@@ -2,18 +2,21 @@ import { NextRequest, NextResponse } from "next/server";
 import axios from "axios";
 import { supabase } from "@/lib/supabase";
 import { extractPdfText } from "@/lib/server/pdf";
+import { getAuthUserId } from "@/lib/server/auth";
 
 export const runtime = "nodejs";
 
 // POST /api/resumes/analyze — AI analysis, logic UNCHANGED
 export async function POST(req: NextRequest) {
+  const authUserId = await getAuthUserId(req);
+  if (!authUserId) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
   try {
     const form = await req.formData();
-    const userId = form.get("userId") as string | null;
     const jobDescription = form.get("jobDescription") as string | null;
     const file = form.get("resume") as File | null;
 
-    if (!userId) return NextResponse.json({ error: "userId is required" }, { status: 400 });
     if (!file) return NextResponse.json({ error: "Resume file is required" }, { status: 400 });
 
     const buffer = Buffer.from(await file.arrayBuffer());
@@ -23,7 +26,7 @@ export async function POST(req: NextRequest) {
     const { data: profile } = await supabase
       .from("profiles")
       .select("skills")
-      .eq("user_id", userId)
+      .eq("user_id", authUserId)
       .maybeSingle();
     const userSkills = profile?.skills?.join(", ") || "Not specified";
 
@@ -61,7 +64,7 @@ export async function POST(req: NextRequest) {
 
     // Save analysis to Supabase
     const { error: saveErr } = await supabase.from("resume_analyses").insert({
-      user_id: userId,
+      user_id: authUserId,
       file_name: file.name,
       job_description: jobDescription ?? undefined,
       match_score: result.job_match_score || 0,

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import axios from "axios";
+import { getAuthUserId } from "@/lib/server/auth";
 
 export const runtime = "nodejs";
 
@@ -7,6 +8,10 @@ export const runtime = "nodejs";
 // Mirrors the model-selection logic that used to live in src/services/ai/openRouterService.js,
 // but keeps OPENROUTER_API_KEY on the server instead of shipping it to the browser.
 export async function POST(req: NextRequest) {
+  const authUserId = await getAuthUserId(req);
+  if (!authUserId) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
   try {
     const { prompt, systemPrompt = "", featureType = "chat" } = await req.json();
     // An empty string is intentional (e.g. the interview's first turn relies on

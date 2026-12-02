@@ -1,12 +1,17 @@
 import { NextRequest, NextResponse } from "next/server";
 import { supabase } from "@/lib/supabase";
+import { getAuthUserId } from "@/lib/server/auth";
 
 export const runtime = "nodejs";
 
 // POST /api/interviews/patterns/seed
 // Upserts the canonical DSA/System Design patterns into interview_patterns
 // (mirrors InterviewPattern.seedPatterns() — data already seeded via SQL)
-export async function POST(_req: NextRequest) {
+export async function POST(req: NextRequest) {
+  const authUserId = await getAuthUserId(req);
+  if (!authUserId) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
   try {
     const patterns = [
       {
@@ -91,7 +96,7 @@ export async function POST(_req: NextRequest) {
 
     if (error) throw error;
     return NextResponse.json({ message: "Patterns seeded successfully" });
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message }, { status: 500 });
+  } catch (err) {
+    return NextResponse.json({ error: "Server error" }, { status: 500 });
   }
 }

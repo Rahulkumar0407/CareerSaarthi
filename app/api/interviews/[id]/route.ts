@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { supabase } from "@/lib/supabase";
 import { sessionFromDb } from "@/lib/server/interviews";
+import { getAuthUserId } from "@/lib/server/auth";
 
 export const runtime = "nodejs";
 
@@ -9,8 +10,22 @@ export async function PUT(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const authUserId = await getAuthUserId(req);
+  if (!authUserId) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
   try {
     const { id } = await params;
+    const { data: existing, error: fetchErr } = await supabase
+      .from("interview_sessions")
+      .select("user_id")
+      .eq("id", id)
+      .maybeSingle();
+    if (fetchErr) throw fetchErr;
+    if (!existing || existing.user_id !== authUserId) {
+      return NextResponse.json({ error: "Not found" }, { status: 404 });
+    }
+
     const { status, feedback, transcript } = await req.json();
 
     const updates: Record<string, any> = {};
@@ -30,7 +45,7 @@ export async function PUT(
 
     if (error) throw error;
     return NextResponse.json(sessionFromDb(session));
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message }, { status: 500 });
+  } catch (err) {
+    return NextResponse.json({ error: "Server error" }, { status: 500 });
   }
 }

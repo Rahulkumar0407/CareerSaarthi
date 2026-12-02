@@ -1,19 +1,21 @@
 import { NextRequest, NextResponse } from "next/server";
 import { supabase } from "@/lib/supabase";
+import { getAuthUserId } from "@/lib/server/auth";
 
 export const runtime = "nodejs";
 
 // GET /api/interviews/stats/patterns
 // Reimplements InterviewSession.getPatternAnalysis() static method in TS
 export async function GET(req: NextRequest) {
+  const authUserId = await getAuthUserId(req);
+  if (!authUserId) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
   try {
-    const userId = req.nextUrl.searchParams.get("userId");
-    if (!userId) return NextResponse.json({ error: "userId is required" }, { status: 400 });
-
     const { data: sessions, error } = await supabase
       .from("interview_sessions")
       .select("patterns_asked, problems")
-      .eq("user_id", userId)
+      .eq("user_id", authUserId)
       .eq("status", "completed")
       .in("interview_type", ["dsa", "system-design"]);
 
@@ -52,7 +54,7 @@ export async function GET(req: NextRequest) {
       .sort((a, b) => a.successRate - b.successRate);
 
     return NextResponse.json(analysis);
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message }, { status: 500 });
+  } catch (err) {
+    return NextResponse.json({ error: "Server error" }, { status: 500 });
   }
 }
