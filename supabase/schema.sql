@@ -24,7 +24,7 @@ create table if not exists public.profiles (
   email text,
   profile_picture_url text,
   career_goals text,
-  current_role text,
+  "current_role" text,
   experience_level text default 'entry',
   industry text,
   skills jsonb not null default '[]'::jsonb,
