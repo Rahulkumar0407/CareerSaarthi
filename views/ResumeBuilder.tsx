@@ -1144,8 +1144,8 @@ export default function ResumeBuilder() {
   return (
     <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6">
       <PageHeader
-        title="Résumé builder"
-        description="Build one résumé from your profile, then check it against a job description in the analyzer."
+        title="Build your next resume"
+        description="Create a professional, ATS-ready resume."
         actions={
           <>
             <span className="hidden items-center gap-1.5 text-xs text-muted-foreground sm:inline-flex">

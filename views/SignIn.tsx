@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { api } from "@/api/client";
 import { Mail, Lock, User as UserIcon, Loader2, ArrowLeft, AlertCircle } from "lucide-react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -33,6 +34,31 @@ export default function SignIn() {
 
   const googleClientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
   const googleInitializedRef = useRef(false);
+
+  const prefersReducedMotion = useReducedMotion();
+  const reduce = Boolean(prefersReducedMotion);
+
+  const ease = [0.22, 1, 0.36, 1] as const;
+  const fadeUp = {
+    hidden: { opacity: 0, y: reduce ? 0 : 12 },
+    visible: { opacity: 1, y: 0, transition: { duration: reduce ? 0 : 0.45, ease } },
+  };
+  const stagger = {
+    hidden: {},
+    visible: { transition: { staggerChildren: reduce ? 0 : 0.07, delayChildren: 0.06 } },
+  };
+  const formVariants = {
+    hidden: { opacity: 0, y: reduce ? 0 : 12 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: reduce ? 0 : 0.45, ease, staggerChildren: reduce ? 0 : 0.06, delayChildren: 0.04 },
+    },
+  };
+  const headingVariants = {
+    hidden: { y: "110%", opacity: 0 },
+    visible: { y: "0%", opacity: 1, transition: { duration: reduce ? 0 : 0.6, ease } },
+  };
 
   const handleGoogleCallback = useCallback(async (response: GoogleCredentialResponse) => {
     setLoading(true);
@@ -137,19 +163,24 @@ export default function SignIn() {
     }
   };
 
+  const toggleMode = () => {
+    setIsSignUp(!isSignUp);
+    setError(null);
+  };
+
   return (
     <div className="relative flex min-h-dvh items-center justify-center bg-background px-4 py-12 text-foreground">
       <div className="absolute right-4 top-4 z-10">
         <ThemeToggle />
       </div>
-      <Card className="grid w-full max-w-4xl gap-0 overflow-hidden rounded-3xl border border-border bg-card shadow-[var(--shadow-card)] p-0 md:grid-cols-2">
+      <Card className="grid w-full max-w-4xl gap-0 overflow-hidden rounded-3xl border border-border/70 bg-card shadow-[var(--shadow-card)] p-0 md:grid-cols-2">
         <div className="map-ground relative hidden flex-col justify-between overflow-hidden bg-secondary p-8 md:flex">
           <span className="pointer-events-none absolute inset-0 bg-secondary/70" aria-hidden />
           <p className="rule-label relative">CareerSaarthi</p>
 
           <div className="relative py-8">
             <p className="max-w-[18ch] text-3xl font-semibold leading-tight tracking-tight text-secondary-foreground">
-              One route from where you are to the role you want.
+              A clear path from where you are to the role you want.
             </p>
             <ol className="route-rail mt-8 space-y-5">
               {[
@@ -176,36 +207,65 @@ export default function SignIn() {
           </p>
         </div>
 
-        <div className="p-6 sm:p-10">
-          <Link
-            href="/"
-            className="inline-flex min-h-11 items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
-          >
-            <ArrowLeft className="size-4" aria-hidden />
-            Back to home
-          </Link>
+        <motion.div
+          className="p-6 sm:p-10"
+          initial="hidden"
+          animate="visible"
+          variants={stagger}
+        >
+          <motion.div variants={fadeUp}>
+            <Link
+              href="/"
+              className="inline-flex min-h-11 items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <ArrowLeft className="size-4" aria-hidden />
+              Back to home
+            </Link>
+          </motion.div>
 
-          <h1 className="mt-6 text-3xl font-medium tracking-[-0.03em] text-foreground sm:text-4xl">
-            {isSignUp ? "Create an account" : "Sign in"}
-          </h1>
-          <p className="mt-2 text-sm text-muted-foreground">
-            {isSignUp ? "Already have an account? " : "Don't have an account? "}
+          <motion.div variants={fadeUp} className="mt-6 overflow-hidden pb-1">
+            <AnimatePresence mode="wait">
+              <motion.h1
+                key={isSignUp ? "signup" : "signin"}
+                variants={headingVariants}
+                initial="hidden"
+                animate="visible"
+                exit="hidden"
+                className="text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl"
+              >
+                {isSignUp ? "Your next chapter starts here." : "Welcome back."}
+              </motion.h1>
+            </AnimatePresence>
+          </motion.div>
+
+          <motion.p variants={fadeUp} className="mt-3 text-base leading-relaxed text-muted-foreground">
+            {isSignUp
+              ? "Build your skills, prepare with confidence, and take the next step in your career."
+              : "Continue your career journey right where you left off."}
+          </motion.p>
+
+          <motion.p variants={fadeUp} className="mt-2 text-sm text-muted-foreground">
+            {isSignUp ? "Already have an account? " : "New to CareerSaarthi? "}
             <Button
               type="button"
               variant="link"
-              onClick={() => {
-                setIsSignUp(!isSignUp);
-                setError(null);
-              }}
-              className="h-auto p-0"
+              onClick={toggleMode}
+              className="h-auto p-0 font-medium"
             >
-              {isSignUp ? "Log in" : "Sign up"}
+              {isSignUp ? "Sign in" : "Create an account"}
             </Button>
-          </p>
+          </motion.p>
 
-          <form onSubmit={handleEmailPasswordAuth} className="mt-6 space-y-4" noValidate>
+          <motion.form
+            onSubmit={handleEmailPasswordAuth}
+            variants={formVariants}
+            initial="hidden"
+            animate="visible"
+            className="mt-6 space-y-4"
+            noValidate
+          >
             {isSignUp ? (
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <motion.div variants={fadeUp} className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <Label htmlFor="signin-first-name" className="rule-label">First name</Label>
                   <div className="relative mt-2">
@@ -217,7 +277,7 @@ export default function SignIn() {
                       autoComplete="given-name"
                       value={firstName}
                       onChange={(event) => setFirstName(event.target.value)}
-                      className="h-11 pl-9 sm:h-10"
+                      className="h-11 pl-9 sm:h-10 border-border/60 bg-background/50 transition-colors duration-200 placeholder:text-muted-foreground/60"
                     />
                   </div>
                 </div>
@@ -232,14 +292,14 @@ export default function SignIn() {
                       autoComplete="family-name"
                       value={lastName}
                       onChange={(event) => setLastName(event.target.value)}
-                      className="h-11 pl-9 sm:h-10"
+                      className="h-11 pl-9 sm:h-10 border-border/60 bg-background/50 transition-colors duration-200 placeholder:text-muted-foreground/60"
                     />
                   </div>
                 </div>
-              </div>
+              </motion.div>
             ) : null}
 
-            <div>
+            <motion.div variants={fadeUp}>
               <Label htmlFor="signin-email" className="rule-label">Email</Label>
               <div className="relative mt-2">
                 <Mail className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
@@ -250,12 +310,12 @@ export default function SignIn() {
                   autoComplete="email"
                   value={email}
                   onChange={(event) => setEmail(event.target.value)}
-                  className="h-11 pl-9 sm:h-10"
+                  className="h-11 pl-9 sm:h-10 border-border/60 bg-background/50 transition-colors duration-200 placeholder:text-muted-foreground/60"
                 />
               </div>
-            </div>
+            </motion.div>
 
-            <div>
+            <motion.div variants={fadeUp}>
               <Label htmlFor="signin-password" className="rule-label">Password</Label>
               <div className="relative mt-2">
                 <Lock className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
@@ -266,32 +326,41 @@ export default function SignIn() {
                   autoComplete={isSignUp ? "new-password" : "current-password"}
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
-                  className="h-11 pl-9 sm:h-10"
+                  className="h-11 pl-9 sm:h-10 border-border/60 bg-background/50 transition-colors duration-200 placeholder:text-muted-foreground/60"
                 />
               </div>
-            </div>
+            </motion.div>
 
             {error ? (
-              <p role="alert" className="flex items-start gap-2 rounded-md border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">
-                <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden />
-                {error}
-              </p>
+              <motion.div variants={fadeUp}>
+                <p role="alert" className="flex items-start gap-2 rounded-lg border border-destructive/40 bg-destructive/5 p-3 text-sm text-destructive">
+                  <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden />
+                  {error}
+                </p>
+              </motion.div>
             ) : null}
 
-            <Button type="submit" size="lg" disabled={loading} className="w-full">
-              {loading ? <Loader2 className="size-4 animate-spin" aria-hidden /> : null}
-              {loading
-                ? isSignUp
-                  ? "Creating account…"
-                  : "Signing in…"
-                : isSignUp
-                  ? "Create account"
-                  : "Sign in"}
-            </Button>
-          </form>
+            <motion.div variants={fadeUp}>
+              <Button
+                type="submit"
+                size="lg"
+                disabled={loading}
+                className="w-full transition-transform duration-150 active:scale-[0.98]"
+              >
+                {loading ? <Loader2 className="size-4 animate-spin" aria-hidden /> : null}
+                {loading
+                  ? isSignUp
+                    ? "Creating account…"
+                    : "Signing in…"
+                  : isSignUp
+                    ? "Create account"
+                    : "Sign in"}
+              </Button>
+            </motion.div>
+          </motion.form>
 
           {googleClientId ? (
-            <div className="mt-6">
+            <motion.div variants={fadeUp} className="mt-6">
               <div className="relative flex items-center justify-center">
                 <span className="w-full border-t border-border" />
                 <span className="absolute bg-card px-3 text-xs text-muted-foreground">
@@ -301,9 +370,9 @@ export default function SignIn() {
               <div className="mt-5 flex flex-col gap-3">
                 <div id="googleSignInButton" className="w-full" />
               </div>
-            </div>
+            </motion.div>
           ) : null}
-        </div>
+        </motion.div>
       </Card>
     </div>
   );

@@ -717,8 +717,8 @@ export default function CareerExplorer() {
       </div>
 
       <PageHeader
-        title="Career roadmap"
-        description="A staged plan with milestones and learning resources for your target role."
+        title="Plan your next career move"
+        description="Explore roles, essential skills, and structured learning paths."
         actions={
           step === 'roadmapDisplay' ? (
             <Button type="button" variant="outline" onClick={reset}>

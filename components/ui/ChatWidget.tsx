@@ -15,7 +15,7 @@ const faqs: Record<string, FaqItem[]> = {
     {
       question: "What is CareerSaarthi?",
       answer:
-        "CareerSaarthi is a career workspace. It helps you build and analyse a resume, prepare for interviews, and explore routes to a role.",
+        "CareerSaarthi is a career workspace. It helps you build and analyse a resume, prepare for interviews, and explore paths to a role.",
     },
     {
       question: "How do I build a resume?",

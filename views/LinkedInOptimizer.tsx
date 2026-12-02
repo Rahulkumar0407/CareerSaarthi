@@ -109,8 +109,8 @@ const LinkedInOptimizer = () => {
     return (
         <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6">
             <PageHeader
-                title="LinkedIn review"
-                description="Upload your profile PDF for a section-by-section review of your headline, about, experience and skills."
+                title="Strengthen your professional profile"
+                description="Discover improvements that help your profile stand out."
                 actions={
                     analysisData ? (
                         <Button type="button" variant="outline" onClick={reset}>

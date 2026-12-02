@@ -472,8 +472,8 @@ export default function ResumeAnalyzer() {
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-8 sm:px-6">
         <PageHeader
-          title="Résumé analyzer"
-          description="Upload a PDF to get a match score, missing keywords and suggestions. Add a job description to compare against a specific role."
+          title="Make your resume stronger"
+          description="Get actionable feedback tailored to your target role."
         />
 
         {isGuest ? (

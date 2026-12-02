@@ -73,11 +73,10 @@ export default function InterviewSetup({ onStart }: InterviewSetupProps) {
         <div className="mx-auto w-full max-w-2xl">
             <div className="mb-8 max-w-xl">
                 <h1 className="text-3xl font-medium tracking-[-0.03em] text-foreground sm:text-4xl">
-                    Tell us about the role
+                    Practice with confidence
                 </h1>
                 <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-                    The more context you give, the more targeted your AI interviewer will be. Answers are
-                    voice-first — hands-free and natural.
+                    Prepare for real interviews with AI-powered practice sessions.
                 </p>
             </div>
 

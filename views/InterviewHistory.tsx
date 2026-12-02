@@ -144,7 +144,7 @@ export default function InterviewHistory() {
         <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6">
             <PageHeader
                 title="Interview history"
-                description="Every session, score and recurring growth area in one place."
+                description="Review your sessions, scores, and areas to improve."
                 backHref="/interview-prep"
                 backLabel="Interview practice"
                 actions={

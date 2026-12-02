@@ -71,13 +71,13 @@ const quickActions = [
   {
     title: "Résumé tools",
     icon: "FileText" as const,
-    description: "Build a draft and check it against a job description.",
+    description: "Build a résumé and check it against a job description.",
     link: "/resume-builder",
   },
   {
     title: "Career explorer",
     icon: "Map" as const,
-    description: "Map a route from where you are to the role you want.",
+    description: "Plan your path to the role you want.",
     link: "/career-explorer",
   },
   {
@@ -280,11 +280,10 @@ export default function Dashboard() {
       <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div className="max-w-2xl">
           <h1 className="text-3xl font-medium tracking-[-0.03em] text-foreground sm:text-4xl">
-            Discover your future{firstName ? `, ${firstName}` : ""}.
+            Your career workspace{firstName ? `, ${firstName}` : ""}.
           </h1>
           <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-            Your résumé, roadmap and interview practice share one profile, so
-            every next step builds on the last.
+            Manage your career preparation, all in one place.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">

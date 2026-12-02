@@ -169,7 +169,7 @@ export default function JobDetails() {
                 <div className="space-y-6">
                     <PageHeader
                         title={decodedTitle}
-                        description="What this role typically involves, generated from the job title. Not tailored to your profile."
+                        description="A general overview of this role, its paths, and common qualifications."
                         backHref="/job-explorer"
                         backLabel="Job explorer"
                     />

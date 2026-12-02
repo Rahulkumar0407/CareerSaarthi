@@ -961,8 +961,8 @@ export default function Profile() {
   return (
     <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6">
       <PageHeader
-        title="Career profile"
-        description="One profile powers the résumé builder, analyzer and roadmap advice."
+        title="Your career profile"
+        description="Manage the details that power your resume, interviews, and career plans."
         actions={
           !loadError && !showEditor ? (
             <Button

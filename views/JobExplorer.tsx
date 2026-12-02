@@ -214,8 +214,8 @@ const JobExplorer = () => {
     return (
         <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6">
             <PageHeader
-                title="Job explorer"
-                description="Search live listings by role, market and location, then keep the ones worth a second look."
+                title="Find your next opportunity"
+                description="Explore job openings relevant to your skills and interests."
             />
 
             <Tabs value={activeTab} onValueChange={setActiveTab} className="mb-6">

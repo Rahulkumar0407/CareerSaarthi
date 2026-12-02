@@ -1,6 +1,6 @@
 import "./globals.css";
 import Script from "next/script";
-import { Playfair_Display } from "next/font/google";
+import { Geist, Inter, Playfair_Display } from "next/font/google";
 import type { Metadata, Viewport } from "next";
 import { ThemeProvider } from "@/components/theme-provider";
 
@@ -8,6 +8,18 @@ const playfair = Playfair_Display({
   subsets: ["latin"],
   weight: ["700"],
   variable: "--font-playfair",
+  display: "swap",
+});
+
+const geist = Geist({
+  subsets: ["latin"],
+  variable: "--font-geist",
+  display: "swap",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
   display: "swap",
 });
 
@@ -36,7 +48,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning className={playfair.variable}>
+    <html
+  lang="en"
+  suppressHydrationWarning
+  className={`${playfair.variable} ${geist.variable} ${inter.variable}`}
+>
       <body>
         <ThemeProvider>{children}</ThemeProvider>
         <Script

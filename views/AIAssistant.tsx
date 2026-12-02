@@ -34,7 +34,7 @@ const faqs: Record<string, FaqItem[]> = {
     {
       question: "What is CareerSaarthi?",
       answer:
-        "CareerSaarthi is a career workspace. It helps you build resumes, compare them with job descriptions, rehearse interviews, and plan a route to a role.",
+        "CareerSaarthi is a career workspace. It helps you build resumes, compare them with job descriptions, rehearse interviews, and plan your path to a role.",
     },
     {
       question: "How do I build a resume?",
@@ -148,8 +148,8 @@ export default function AIAssistant() {
   return (
     <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6">
       <PageHeader
-        title="AI Assistant"
-        description="A quick reference for how the app works. Choose a topic to read the answer."
+        title="Your personal career assistant"
+        description="Get guidance on resumes, interviews, and career decisions."
       />
 
       <div className="flex h-[min(640px,72vh)] min-h-[440px] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-[var(--shadow-card)]">

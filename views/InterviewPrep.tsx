@@ -416,8 +416,8 @@ function InterviewSetupView({
   return (
     <div>
       <PageHeader
-        title="Interview simulator"
-        description="Rehearse a role-specific interview with a simulated interviewer. Feedback is generated from the transcript at the end."
+        title="Practice with confidence"
+        description="Prepare for real interviews with AI-powered practice sessions."
       />
 
       <form

@@ -362,7 +362,7 @@ export default function CareerCompass() {
     <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6">
       <PageHeader
         title="Career Compass"
-        description="Pick a stream, then a domain, then a degree to see what the route after class 12 can look like."
+        description="Pick a stream, then a domain, then a degree to see what the path after class 12 can look like."
       />
 
       <Card className="w-full max-w-5xl gap-0 rounded-3xl border border-border bg-card shadow-[var(--shadow-card)] py-6">
