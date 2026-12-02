@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { api } from "@/api/client";
@@ -32,6 +32,7 @@ export default function SignIn() {
   const [error, setError] = useState<string | null>(null);
 
   const googleClientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
+  const googleInitializedRef = useRef(false);
 
   const handleGoogleCallback = useCallback(async (response: GoogleCredentialResponse) => {
     setLoading(true);
@@ -69,14 +70,17 @@ export default function SignIn() {
       const googleButton = document.getElementById("googleSignInButton");
       if (!google || !googleButton) return false;
 
-      google.accounts.id.initialize({
-        client_id: googleClientId,
-        callback: handleGoogleCallback,
-      });
+      if (!googleInitializedRef.current) {
+        google.accounts.id.initialize({
+          client_id: googleClientId,
+          callback: handleGoogleCallback,
+        });
+        googleInitializedRef.current = true;
+      }
       google.accounts.id.renderButton(googleButton, {
         theme: "outline",
         size: "large",
-        width: "100%",
+        width: googleButton.clientWidth || 320,
       });
       return true;
     };
