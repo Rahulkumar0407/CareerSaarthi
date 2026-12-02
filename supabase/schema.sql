@@ -145,6 +145,25 @@ create index if not exists idx_career_roadmaps_user_id on public.career_roadmaps
 create index if not exists idx_interview_sessions_user_id on public.interview_sessions(user_id);
 create index if not exists idx_saved_jobs_user_id on public.saved_jobs(user_id);
 
+-- ── permissions ──────────────────────────────────────────────────────────────
+-- Ensure the service role (used by the server) can read/write all tables.
+-- (Newer Supabase projects may create tables without default grants.)
+grant usage on schema public to service_role, anon, authenticated;
+grant all privileges on all tables in schema public to service_role;
+grant all privileges on all sequences in schema public to service_role;
+alter default privileges in schema public grant all on tables to service_role;
+alter default privileges in schema public grant all on sequences to service_role;
+
+-- Disable RLS on these tables (the app accesses them via the service-role key).
+alter table public.users disable row level security;
+alter table public.profiles disable row level security;
+alter table public.resumes disable row level security;
+alter table public.resume_analyses disable row level security;
+alter table public.career_roadmaps disable row level security;
+alter table public.interview_sessions disable row level security;
+alter table public.saved_jobs disable row level security;
+alter table public.interview_patterns disable row level security;
+
 -- NOTE: Storage bucket "profile-pictures" must be created manually:
 --   Supabase Dashboard -> Storage -> New bucket -> name "profile-pictures" -> Public.
 -- Row Level Security is left disabled because the app accesses Supabase
