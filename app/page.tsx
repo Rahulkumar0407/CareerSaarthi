@@ -3,10 +3,10 @@ import LandingPage from "@/views/LandingPage";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "CareerSaarthi — your career, surveyed",
+    absolute: "CareerSaarthi — Get career-ready with AI",
   },
   description:
-    "One profile plots the résumé, the interview and the live job search on the same map. A guided route from where you are to the role you want.",
+    "Build better resumes, master interviews, and discover the right job opportunities — all in one intelligent workspace.",
 };
 
 export default function Page() {
